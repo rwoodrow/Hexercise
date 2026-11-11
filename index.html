@@ -7,6 +7,8 @@
   <title>Binary &amp; Hexadecimal Questions</title>
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/eyes.css">
+  <link rel="stylesheet" href="css/bugs.css">
 
 
 </head>
@@ -19,7 +21,20 @@
     <div class="banner">
       <!-- Binary Logo Hidden 
       <div class="logo-slot" aria-hidden="true">0101<br>1010</div>-->
-      <img class="logo" src="logo.png" alt="College logo">
+      <span class="logo-wrap">
+        <img class="logo" src="logo.png" alt="College logo">
+        <svg class="logo-eyes" viewBox="0 0 257 257" aria-hidden="true">
+          <!-- centres/sizes match the counters of the g and c in logo.png (257x257) -->
+          <g transform="rotate(10 72 109)"><g class="eye" data-rx="26" data-ry="35">
+            <ellipse class="sclera" cx="72" cy="109" rx="26" ry="35"/>
+            <g class="pupil-group"><circle class="pupil" cx="72" cy="109" r="11"/><circle class="glint" cx="76" cy="105" r="3.5"/></g>
+          </g></g>
+          <g transform="rotate(10 203 111)"><g class="eye" data-rx="26" data-ry="35">
+            <ellipse class="sclera" cx="203" cy="111" rx="26" ry="35"/>
+            <g class="pupil-group"><circle class="pupil" cx="203" cy="111" r="11"/><circle class="glint" cx="207" cy="107" r="3.5"/></g>
+          </g></g>
+        </svg>
+      </span>
       <h1>Computing Practice</h1>
     </div>
     <h2>Binary &amp; Hexadecimal Questions</h2>
@@ -75,6 +90,8 @@
   <script src="js/workers-fp.js"></script>
   <script src="js/workers-binary.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/eyes.js"></script>
+  <script src="js/bugs.js"></script>
 </body>
 
 </html>

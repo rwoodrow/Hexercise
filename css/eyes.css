@@ -1,0 +1,12 @@
+/* Googly eyes in the logo after 90 s of no typing (see js/eyes.js) */
+.logo-wrap { position: relative; display: inline-block; flex: 0 0 auto; line-height: 0; }
+.logo-eyes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.logo-eyes .eye { transform-box: fill-box; transform-origin: center;
+  transform: scale(0); opacity: 0;
+  transition: transform .35s cubic-bezier(.3, 1.6, .5, 1), opacity .2s; }
+.logo-eyes.awake .eye { transform: scale(1); opacity: 1; }
+.logo-eyes.awake .eye.blink { transform: scale(1, .08); transition: transform .08s; }
+.logo-eyes .sclera { fill: #fff; stroke: #5d8f89; stroke-width: 3; }
+.logo-eyes .pupil { fill: #12302c; }
+.logo-eyes .glint { fill: #fff; }
+@media (prefers-reduced-motion: reduce) { .logo-eyes .eye { transition: none; } }

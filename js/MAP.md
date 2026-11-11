@@ -156,6 +156,11 @@ Private (not exported): `hexDen`, `normMant`, `fpIntro`, `fpNormalise`, const `F
 | `loadFromHash()` | restores state from the URL hash; returns true if any type selected |
 | `init()` | binds events, auto-refreshes if hash present |
 
+### eyes.js and bugs.js: inactivity extras (standalone, no `Hex` exports)
+Both watch `keydown` on `window` (capture phase) and use no other modules. Styles are in `css/eyes.css` and `css/bugs.css`.
+- **eyes.js**: googly eyes in the logo's g and c (the SVG overlay in `index.html`) appear after 90 s with no typing and follow the mouse. `?idle=N` sets an N-second delay for testing.
+- **bugs.js**: after `BUG_IDLE_SECONDS` with no typing, bugs crawl out from under `.banner`, one more every `BUG_INTERVAL_SECONDS` (both constants at the top of the file). Click a bug to smudge it, or pick up the net to catch bugs in the jar. Typing ends the infestation only once no bugs are left. The score is kept in `localStorage['hexercise.bugScore']` and shown at the bottom of `.intro`. `?bugs=N` sets both timings to N seconds for testing.
+
 ## 3. Data contracts
 
 **Question** (from `Q()`): `{ html, answer: String, check(str)→bool, prefix: '' , meta?, type }`. `type` is added by `generateSet`. `meta.kind` selects a worker in `WORKERS`.

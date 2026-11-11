@@ -1,0 +1,136 @@
+/* Creepy crawly bugs (see js/bugs.js) */
+
+/* The banner sits above the bugs so they appear to crawl out from under it. */
+.banner {
+    position: relative;
+    z-index: 60;
+}
+
+.bug-layer,
+.smudge-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.smudge-layer { z-index: 40; }
+.bug-layer { z-index: 50; }
+
+.bug {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 40px;           /* bigger than the drawing so moving bugs are easy to hit */
+    height: 40px;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
+    cursor: pointer;
+    will-change: transform;
+    touch-action: none;
+}
+
+.bug .legs-a { animation: bug-leg-a var(--gait, .16s) ease-in-out infinite alternate; transform-origin: 0 0; }
+.bug .legs-b { animation: bug-leg-b var(--gait, .16s) ease-in-out infinite alternate; transform-origin: 0 0; }
+.bug .antenna { animation: bug-antenna .9s ease-in-out infinite alternate; transform-origin: 9px 0; }
+.bug.still .legs-a,
+.bug.still .legs-b { animation-play-state: paused; }
+
+@keyframes bug-leg-a { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes bug-leg-b { from { transform: rotate(9deg); } to { transform: rotate(-9deg); } }
+@keyframes bug-antenna { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+
+/* A caught bug flying into the jar */
+.bug.flying {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 120;
+    pointer-events: none;
+    transition: transform .6s cubic-bezier(.5, -0.3, .6, 1);
+}
+
+.smudge {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    animation: smudge-splat .18s ease-out;
+    transition: opacity 3s;
+}
+.smudge.fade { opacity: 0; }
+
+@keyframes smudge-splat { from { transform: scale(.3); } to { transform: scale(1); } }
+
+/* Net and jar, bottom-right of the window while there are bugs about */
+.bug-dock {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--cream, #ffffe6);
+    border: 3px solid #00534c;
+    border-radius: 18px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .2);
+    font-family: Verdana, Geneva, sans-serif;
+    font-size: .75rem;
+}
+.bug-dock[hidden] { display: none; }
+
+.bug-net {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    background: #fff;
+    border: 2px solid #999;
+    border-radius: 10px;
+    padding: 4px 6px;
+    cursor: pointer;
+    font: inherit;
+}
+.bug-net[aria-pressed="true"] {
+    background: #d9efe9;
+    border-color: #00534c;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, .2);
+}
+
+.bug-jar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-weight: bold;
+}
+.bug-jar.jiggle { animation: jar-jiggle .4s; }
+@keyframes jar-jiggle {
+    25% { transform: rotate(-7deg); }
+    50% { transform: rotate(6deg); }
+    75% { transform: rotate(-3deg); }
+}
+
+/* Net cursor while the net is picked up (hotspot at the middle of the hoop) */
+body.bug-net-mode,
+body.bug-net-mode .bug {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 56 56'%3E%3Cpath d='M30 30 L52 52' stroke='%238a5a2b' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='20' r='15' fill='rgba(255,255,255,.5)' stroke='%23555' stroke-width='2.5'/%3E%3Cg stroke='%23999' stroke-width='.8'%3E%3Cpath d='M8 12 L32 28 M6 20 L28 34 M12 8 L34 22 M20 5 L36 16'/%3E%3Cpath d='M8 28 L28 6 M12 33 L33 10 M19 35 L35 17'/%3E%3C/g%3E%3C/svg%3E") 14 14, crosshair;
+}
+
+/* Score, bottom middle of the yellow information box */
+.bug-score {
+    text-align: center;
+    margin: 6px 0 2px;
+    font-size: .8rem;
+    color: #00534c;
+}
+.bug-score[hidden] { display: none; }
+
+@media print {
+    .bug-layer, .smudge-layer, .bug-dock, .bug-score { display: none !important; }
+}
